@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+echo ""
+echo "Codemurf-agents — Paperclip import helper"
+echo "Package root (must contain COMPANY.md): $ROOT"
+echo ""
+echo "Prerequisites: Paperclip repo cloned, pnpm install, pnpm dev running, API at http://127.0.0.1:3100"
+echo ""
+echo "Run this from your Paperclip repository root:"
+echo ""
+echo "  pnpm paperclipai company import \"$ROOT\" --target new --new-company-name \"Codemurf Agents\" --yes"
+echo ""
+echo "Dry-run preview:"
+echo "  pnpm paperclipai company import \"$ROOT\" --target new --dry-run"
+echo ""

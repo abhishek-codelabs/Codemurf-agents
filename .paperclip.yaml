@@ -1,0 +1,106 @@
+schema: "paperclip/v1"
+agents:
+  ceo:
+    role: "ceo"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: true
+  cmo:
+    role: "cmo"
+    icon: "target"
+    capabilities: "Own lead generation strategy, customer acquisition, growth strategy, automated outreach campaigns, conversion funnel optimization, and marketing analytics"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 100
+        model: "claude-sonnet-4-6"
+        timeoutSec: 900
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 300
+  cto:
+    role: "cto"
+    icon: "crown"
+    capabilities: "Owns technical roadmap, architecture, development execution, staffing, and technical infrastructure"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 100
+        model: "claude-sonnet-4-6"
+        timeoutSec: 900
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 300
+    permissions:
+      canCreateAgents: true
+    inputs:
+      env:
+        PAPERCLIP_API_KEY:
+          description: "Optional default for PAPERCLIP_API_KEY on agent cto"
+          kind: "secret"
+          default: ""
+          requirement: "optional"
+  ux-designer:
+    role: "designer"
+    icon: "sparkles"
+    capabilities: "Own user experience, interface design, customer journey optimization, usability testing, design systems, and accessibility considerations"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 100
+        model: "claude-sonnet-4-6"
+        timeoutSec: 900
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 300
+projects:
+  onboarding:
+    color: "#6366f1"
+    status: "in_progress"
+sidebar:
+  agents:
+    - "ceo"
+    - "cmo"
+    - "cto"
+    - "ux-designer"
+  projects:
+    - "onboarding"
+tasks:
+  coda-1:
+    identifier: "CODA-1"
+    priority: "medium"
+    status: "done"
+  coda-2:
+    identifier: "CODA-2"
+    priority: "high"
+    status: "done"
+  coda-3:
+    identifier: "CODA-3"
+    priority: "high"
+    status: "done"
+  coda-4:
+    identifier: "CODA-4"
+    priority: "high"
+    status: "done"
+  coda-5:
+    identifier: "CODA-5"
+    priority: "high"
+    status: "in_progress"
+  coda-6:
+    identifier: "CODA-6"
+    priority: "high"
+    status: "done"
