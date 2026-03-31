@@ -2,7 +2,21 @@
 
 Portable [Agent Company](https://agentcompanies.io) package (exported from [Paperclip](https://paperclip.ing)) for the Codemurf Agents team: CEO, CMO, CTO, UX Designer, onboarding project, tasks, and skills.
 
+This repo includes **both**:
+
+- **Current company package** — markdown + `.paperclip.yaml` at the repo root (agents, projects, tasks, skills).
+- **Full database snapshot** — see [`data/`](data/) for a PostgreSQL SQL backup of the source Paperclip instance (optional restore; advanced).
+
 ![Org Chart](images/org-chart.png)
+
+## Repository layout
+
+| Location | Purpose |
+|----------|---------|
+| Repo root (`COMPANY.md`, `agents/`, `tasks/`, …) | Portable company import (`paperclipai company import`). |
+| [`data/instance-backup/`](data/instance-backup/) | Full `db:backup` SQL from the source machine. |
+| [`data/README.md`](data/README.md) | Restore notes, security warnings, Paperclip version. |
+| `setup.ps1` / `setup.sh` | Print import commands for Paperclip. |
 
 ## What's inside
 
@@ -61,6 +75,10 @@ pnpm paperclipai company import /path/to/Codemurf-agents --target new --dry-run
 
 See [Paperclip importing & exporting](https://github.com/paperclipai/paperclip/blob/master/docs/guides/board-operator/importing-and-exporting.md) for details.
 
+### Full instance data (SQL)
+
+For a **complete copy** of the Paperclip database (not usually needed for a new machine), read [`data/README.md`](data/README.md) and use the file under `data/instance-backup/`. Prefer **company import** from the repo root unless you explicitly need run history and DB-level state.
+
 ---
 
-Package exported on 2026-03-31.
+Company package and SQL backup refreshed **2026-03-31** (Paperclip `@paperclipai/server` **0.3.1**).

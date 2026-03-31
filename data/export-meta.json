@@ -1,0 +1,9 @@
+{
+  "paperclipServerVersion": "0.3.1",
+  "companyId": "c972f3fa-4ef9-4097-a12b-007e6ea527d9",
+  "companyName": "Codemurf Agents",
+  "exportedAt": "2026-03-31T17:37:00.000Z",
+  "databaseBackupFile": "instance-backup/paperclip-20260331-230731.sql",
+  "includes": ["company", "agents", "projects", "issues", "tasks", "skills"],
+  "expandReferencedSkills": true
+}
